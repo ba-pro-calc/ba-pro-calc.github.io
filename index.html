@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>BA Pro Calc</title>
+<meta name="claude:search" content="Calculatrice financière plein écran au clavier physique simulé : écran LCD vert à segments, touches grises et fonctions secondes en jaune. On y calcule valeur temps de l'argent, flux (VAN, TRI, NFV, délai de récupération, TRI modifié), prix, rendement, coupon couru et duration modifiée d'obligations, amortissements, statistiques et dates. Ressemble à une BA II Plus Professional.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BA Pro">
+<meta name="theme-color" content="#5e5e5e">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:D7;src:url(data:font/woff2;base64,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) format('woff2');font-display:block}
+@font-face{font-family:D14;src:url(data:font/woff2;base64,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) format('woff2');font-display:block}
+:root{color-scheme:dark;--bg:#5e5e5e;--y:#f4e40f;--rh:60px;--fs:18px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;width:100%;overflow:hidden;background:#3f3f3f;position:fixed;inset:0}
+body{font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{position:absolute;inset:0;margin:auto;max-width:480px;max-height:1040px;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+@media (min-width:500px){#app{border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.5);top:2vh;bottom:2vh;overflow:hidden}}
+#lcd{flex:0 0 auto;height:calc(var(--rh)*1.62);margin-top:calc(var(--rh)*.12);background:linear-gradient(#c6e6c9,#a9c7ab 55%,#98b39a);position:relative;color:#0d130d;padding:0 2.2%;box-shadow:inset 0 -1px 0 rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.4)}
+#ind{display:flex;justify-content:space-between;align-items:center;height:22%;font:600 calc(var(--fs)*.5)/1 -apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:.02em;padding:0 1%}
+#ind span{opacity:0;color:#1d2a1e}
+#ind span.on{opacity:.85}
+#row{display:flex;align-items:center;height:70%;gap:2%}
+#lab{flex:0 0 auto;display:flex;align-items:center;font-family:D14,-apple-system,sans-serif;font-size:calc(var(--fs)*1.08);white-space:nowrap;min-width:0}
+#flag{display:inline-block;width:.75em;font:700 .8em/1 -apple-system,"Helvetica Neue",sans-serif;text-align:center}
+#val{flex:1 1 auto;text-align:right;font-family:D7,monospace;font-size:calc(var(--fs)*2.75);white-space:nowrap;line-height:1;overflow:visible;padding-right:.05em}
+#val .t{font-family:D14,-apple-system,sans-serif}
+#val .dow{font-family:D14,sans-serif;font-size:.42em;margin-right:.5em;vertical-align:.95em}
+#val .cm{display:inline-block;width:0;font:900 .7em/1 "Helvetica Neue",Arial,sans-serif;transform:translate(-.2em,.12em)}
+#val .ex{font-size:.5em;vertical-align:.85em;margin-left:.25em}
+</style>
+<div id="app">
+  <div id="lcd" aria-live="polite">
+    <div id="ind"><span data-k="second">2ND</span><span data-k="inv">INV</span><span data-k="hyp">HYP</span><span data-k="compute">COMPUTE</span><span data-k="enter">ENTER</span><span data-k="set">SET</span><span data-k="up">↑</span><span data-k="down">↓</span><span data-k="del">DEL</span><span data-k="ins">INS</span><span data-k="bgn">BGN</span><span data-k="rad">RAD</span></div>
+    <div id="row"><div id="lab"><span id="flag"></span><span id="ltxt"></span></div><div id="val">0.00</div></div>
+  </div>
+<style>
+#pad{flex:1 1 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:var(--rh);column-gap:3.4%;padding:calc(var(--rh)*.06) 2% 0;align-content:start;touch-action:none}
+.c{display:flex;flex-direction:column;min-width:0}
+.c .l{height:calc(var(--rh)*.27);display:flex;align-items:flex-end;justify-content:center;color:var(--y);font-size:calc(var(--fs)*.78);line-height:1;padding-bottom:calc(var(--rh)*.035);white-space:nowrap;letter-spacing:-.01em}
+.c.wide .l{font-size:calc(var(--fs)*.72)}
+.k{height:calc(var(--rh)*.64);border-radius:calc(var(--rh)*.17);display:flex;align-items:center;justify-content:center;font-size:var(--fs);font-weight:400;color:#fff;white-space:nowrap;border:2px solid #1e1e1e;background:linear-gradient(#5c5c5c,#474747 45%,#3a3a3a);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 3px rgba(0,0,0,.25),0 3px 5px rgba(0,0,0,.35);cursor:pointer;transition:transform .05s,filter .05s}
+.k.lt{background:linear-gradient(#acacac,#929292 45%,#7c7c7c);border-color:#3a3a3a;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.k.sd{background:linear-gradient(#9c9348,#867e3c 45%,#6d6830);border-color:#2f2d14}
+.k.dn{transform:translateY(1.5px);filter:brightness(.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1px 2px rgba(0,0,0,.3)}
+.k i,.l i{font-family:"Times New Roman",Georgia,serif;font-style:italic;font-size:1.12em}
+.k sup,.l sup{font-size:.6em;line-height:0;position:relative;top:-.45em}
+.c.eq{grid-row:span 2}
+.c.eq .k{height:calc(var(--rh)*1.64)}
+.k.sm{font-size:calc(var(--fs)*.86)}
+.k:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+</style>
+  <div id="pad"></div>
+</div>
+
+<style>
+#sheet{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden]{display:none}
+#panel{background:#232323;color:#eee;width:100%;max-width:480px;max-height:92%;overflow:auto;border-radius:18px 18px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom));-webkit-user-select:text;user-select:text;overscroll-behavior:contain}
+#panel h2{font-size:20px;margin:4px 0 10px;color:#fff}
+#panel h3{font-size:16px;margin:16px 0 6px;color:var(--y)}
+#panel p,#panel li{font-size:15px;color:#d8d8d8}
+#panel ul{padding-left:18px;margin:6px 0}
+#panel code{font:14px/1.3 ui-monospace,Menlo,monospace;color:#fff;background:#383838;padding:1px 5px;border-radius:4px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 4px}
+.acts button,#close{font:15px -apple-system,sans-serif;min-height:44px;border-radius:12px;border:1px solid #4a4a4a;background:#333;color:#fff;cursor:pointer;padding:8px}
+.acts button.warn{color:#ffb3a8}
+#close{width:100%;margin-top:14px;background:#4a4a4a}
+#panel details{border-top:1px solid #3a3a3a;padding:8px 0}
+#panel summary{font-size:16px;font-weight:600;cursor:pointer;min-height:32px;display:flex;align-items:center}
+#panel table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+#panel td{border-bottom:1px solid #333;padding:5px 4px;vertical-align:top}
+#panel td:first-child{white-space:nowrap;color:#fff;font-weight:600}
+#toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:20px;font-size:15px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:.95}
+.note{font-size:13px!important;color:#aaa!important}
+</style>
+<div id="sheet" hidden>
+  <div id="panel" role="dialog" aria-label="Menu">
+    <h2>BA Pro Calc</h2>
+    <div class="acts">
+      <button id="aCopy">Copier la valeur</button>
+      <button id="aPaste">Coller un nombre</button>
+      <button id="aHome">Écran d'accueil</button>
+      <button id="aReset" class="warn">Tout réinitialiser</button>
+    </div>
+    <div id="homeHelp" hidden>
+      <p>Sur iPhone, ouvre la page dans <b>Safari</b>, touche <b>Partager</b> puis <b>Sur l'écran d'accueil</b>. Pour une icône plein écran qui marche hors ligne, héberge le fichier HTML fourni (par exemple sur GitHub Pages) et ajoute cette adresse-là.</p>
+    </div>
+    <details open>
+      <summary>Fonctions de la version Professional</summary>
+      <table>
+        <tr><td>NPV</td><td><code>I</code> ↓ <code>NPV</code> CPT ↓ <code>NFV</code> CPT ↓ <code>PB</code> CPT ↓ <code>DPB</code> CPT</td></tr>
+        <tr><td>IRR</td><td><code>IRR</code> CPT ↓ <code>RI</code> (taux de réinvestissement) ENTER ↓ <code>MOD</code> CPT (TRI modifié, financement au taux I de NPV)</td></tr>
+        <tr><td>BOND</td><td><code>SDT CPN RDT RV</code>, ACT/360 et 2/Y-1/Y par 2ND SET, <code>YLD</code> ou <code>PRI</code> par CPT, puis <code>AI</code> et <code>DUR</code> (duration modifiée) calculés automatiquement</td></tr>
+        <tr><td>CF</td><td>CF0 + jusqu'à 32 flux Cnn (fréquence Fnn de 1 à 9 999), 2ND INS / 2ND DEL</td></tr>
+      </table>
+    </details>
+    <details>
+      <summary>Toutes les feuilles de calcul</summary>
+      <table>
+        <tr><td>N I/Y PV PMT FV</td><td>valeur + touche pour saisir, CPT + touche pour calculer, RCL + touche pour rappeler</td></tr>
+        <tr><td>2ND P/Y</td><td>P/Y (fixe aussi C/Y), C/Y</td></tr>
+        <tr><td>2ND BGN</td><td>END / BGN (2ND SET)</td></tr>
+        <tr><td>2ND AMORT</td><td>P1, P2, BAL, PRN, INT — CPT sur P1 passe à la plage suivante</td></tr>
+        <tr><td>2ND BOND</td><td>dates MM.JJAA (format US) ou JJ.MMAA (EUR)</td></tr>
+        <tr><td>2ND DEPR</td><td>SL, SYD, DB, DBX (+ SLF, DBF si format EUR) ; LIF, M01, CST, SAL, YR (CPT = année suivante), DEP, RBV, RDV</td></tr>
+        <tr><td>2ND DATA / STAT</td><td>X01/Y01… (50 points) ; LIN, Ln, EXP, PWR, 1-V ; n, x̄, Sx, σx, ȳ, Sy, σy, a, b, r, X', Y', Σ</td></tr>
+        <tr><td>2ND Δ%</td><td>OLD, NEW, %CH, #PD</td></tr>
+        <tr><td>2ND ICONV</td><td>NOM, EFF, C/Y</td></tr>
+        <tr><td>2ND DATE</td><td>DT1, DT2, DBD, ACT/360</td></tr>
+        <tr><td>2ND PROFIT</td><td>CST, SEL, MAR</td></tr>
+        <tr><td>2ND BRKEVN</td><td>FC, VC, P, PFT, Q</td></tr>
+        <tr><td>2ND MEM</td><td>M0 à M9 (aussi STO n, RCL n, STO + n…)</td></tr>
+        <tr><td>2ND FORMAT</td><td>DEC (9 = flottant), DEG/RAD, date US/EUR, séparateurs US/EUR, Chn/AOS</td></tr>
+        <tr><td>2ND QUIT</td><td>retour au mode calculatrice ; 2ND CLR WORK efface la feuille affichée</td></tr>
+      </table>
+    </details>
+    <details>
+      <summary>Repères d'affichage et erreurs</summary>
+      <ul>
+        <li><b>Δ</b> valeur saisie, <b>*</b> valeur calculée ; le <b>=</b> après le nom indique la valeur stockée.</li>
+        <li>Error 1 dépassement ou division par 0 · 2 argument invalide · 3 trop d'opérations en attente · 4 hors limites · 5 pas de solution · 6 date invalide · 7 trop d'itérations.</li>
+        <li>Flux sortants en négatif (convention de signe de la machine).</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Exemples pour vérifier</summary>
+      <ul>
+        <li>Obligation 7 %, règlement 12/06/2006 (<code>6.1206</code>), échéance 31/12/2007 (<code>12.3107</code>), 360, 2/Y, YLD 8 → PRI 98,56 · AI 3,15 · DUR 1,44.</li>
+        <li>CF0 −7 000, C01 3 000, C02 4 000, C03 5 000 ×4, I = 20 → NPV 7 266,44 · NFV 21 697,47 · PB 2,00 · DPB 2,60 · IRR 52,71 · MOD (RI 20) 35,12.</li>
+        <li>Prêt 120 000, 30 ans, 6,125 %, P/Y 12 → PMT −729,13 ; AMORT 1-9 → BAL 118 928,63.</li>
+      </ul>
+    </details>
+    <p class="note">Simulation logicielle du comportement de la calculatrice, d'après son guide d'utilisation. Projet personnel, sans lien avec Texas Instruments. Les valeurs sont gardées sur cet appareil.</p>
+    <button id="close">Fermer</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+/* ===== Moteur de simulation — calculatrice financière type BA II Plus Professional ===== */
+class CalcError extends Error { constructor(n) { super('Error ' + n); this.code = n; } }
+const E = n => { throw new CalcError(n); };
+
+const PREC = { add: 1, sub: 1, mul: 2, div: 2, pow: 3, root: 3, npr: 4, ncr: 4 };
+const DOW = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+
+/* 13 chiffres significatifs en interne, comme la machine */
+function fix(x) {
+  if (typeof x !== 'number' || isNaN(x)) E(2);
+  if (!isFinite(x) || Math.abs(x) >= 1e100) E(1);
+  if (Math.abs(x) < 1e-99) return 0;
+  return Number(x.toPrecision(13));
+}
+function rnd(x, d) { if (d >= 9) return fix(x); const p = Math.pow(10, d); return fix(Math.round(fix(x * p)) / p); }
+function isInt(x) { return Math.abs(x - Math.round(x)) < 1e-9; }
+
+/* ---------- Dates ---------- */
+const dim = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+const dayNum = d => Math.round(Date.UTC(d.y, d.m - 1, d.d) / 864e5);
+const fromNum = n => { const t = new Date(n * 864e5); return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() }; };
+const D0 = () => ({ y: 1990, m: 12, d: 31 });
+function validDate(d) { return d && d.y >= 1950 && d.y <= 2049 && d.m >= 1 && d.m <= 12 && d.d >= 1 && d.d <= dim(d.y, d.m); }
+function days360(a, b) {
+  let d1 = a.d, d2 = b.d;
+  if (d1 === 31) d1 = 30;
+  if (d2 === 31 && d1 >= 30) d2 = 30;
+  return (b.y - a.y) * 360 + (b.m - a.m) * 30 + (d2 - d1);
+}
+function addMonths(d, k, eom) {
+  const mm = d.m - 1 + k, y = d.y + Math.floor(mm / 12), m = ((mm % 12) + 12) % 12 + 1, n = dim(y, m);
+  return { y, m, d: eom ? n : Math.min(d.d, n) };
+}
+const cmpDate = (a, b) => dayNum(a) - dayNum(b);
+
+/* ---------- Valeurs par défaut ---------- */
+function defaults() {
+  return {
+    dec: 2, rad: false, dateEU: false, sepEU: false, aos: false,
+    tvm: { N: 0, IY: 0, PV: 0, PMT: 0, FV: 0, PY: 1, CY: 1, BGN: false },
+    am: { P1: 1, P2: 1 },
+    cf: { CF0: 0, fl: [], I: 0, RI: 0, res: {} },
+    bond: { SDT: D0(), CPN: 0, RDT: D0(), RV: 100, ACT: true, two: true, YLD: 0, PRI: 0 },
+    depr: { m: 'SL', db: { DB: 200, DBX: 200, DBF: 200 }, LIF: 1, M01: 1, DT1: D0(), CST: 0, SAL: 0, YR: 1 },
+    data: [], stat: { m: 'LIN', XP: 0, YP: 0 },
+    pc: { OLD: 0, NEW: 0, CH: 0, PD: 1 },
+    ic: { NOM: 0, EFF: 0, CY: 1 },
+    date: { DT1: D0(), DT2: D0(), DBD: 0, ACT: true },
+    pr: { CST: 0, SEL: 0, MAR: 0 },
+    be: { FC: 0, VC: 0, P: 0, PFT: 0, Q: 0 },
+    mem: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    ans: 0, seed: null
+  };
+}
+
+/* ---------- TVM ---------- */
+function periodRate(t) {
+  if (t.PY <= 0 || t.CY <= 0) E(4);
+  return Math.pow(1 + t.IY / (100 * t.CY), t.CY / t.PY) - 1;
+}
+function tvmF(t, i) {
+  const S = t.BGN ? 1 : 0;
+  if (Math.abs(i) < 1e-14) return t.PV + t.PMT * t.N + t.FV;
+  const v = Math.pow(1 + i, -t.N);
+  return t.PV + t.PMT * (1 + i * S) * (1 - v) / i + t.FV * v;
+}
+function tvmCompute(t, k) {
+  const S = t.BGN ? 1 : 0;
+  if (k === 'IY') return solveIY(t);
+  const i = periodRate(t);
+  const z = Math.abs(i) < 1e-14;
+  const v = z ? 1 : Math.pow(1 + i, -t.N);
+  const a = z ? t.N : (1 + i * S) * (1 - v) / i; // facteur d'annuité
+  switch (k) {
+    case 'PV': return -(t.PMT * a + t.FV * v);
+    case 'FV': if (v === 0) E(1); return -(t.PV + t.PMT * a) / v;
+    case 'PMT': if (a === 0) E(1); return -(t.PV + t.FV * v) / a;
+    case 'N': {
+      if (z) { if (t.PMT === 0) E(5); return -(t.PV + t.FV) / t.PMT; }
+      const A = t.PMT * (1 + i * S) / i, r = (A - t.FV) / (A + t.PV);
+      if (!(r > 0) || !isFinite(r)) E(5);
+      return Math.log(r) / Math.log(1 + i);
+    }
+  }
+}
+function solveIY(t) {
+  if (t.N <= 0) E(5);
+  const sg = [t.PV, t.N * t.PMT, t.FV].filter(x => x !== 0).map(Math.sign);
+  if (sg.length === 0 || sg.every(s => s === sg[0])) E(5);
+  const f = i => tvmF(t, i);
+  let i = findRoot(f, 0.01, Math.max(1, Math.abs(t.PV), Math.abs(t.PMT * t.N), Math.abs(t.FV)));
+  if (i === null) E(7);
+  const ann = 100 * t.CY * (Math.pow(1 + i, t.PY / t.CY) - 1);
+  return ann;
+}
+/* Recherche de racine robuste : Newton puis balayage + bissection */
+function findRoot(f, guess, scale = 1) {
+  const ok = x => isFinite(x) && x > -1;
+  let x = guess;
+  for (let k = 0; k < 80; k++) {
+    const fx = f(x), h = Math.max(1e-7, Math.abs(x) * 1e-6);
+    const d = (f(x + h) - f(x - h)) / (2 * h);
+    if (!isFinite(fx) || !isFinite(d) || d === 0) break;
+    let nx = x - fx / d;
+    if (!ok(nx)) nx = (x - 1) / 2;
+    if (Math.abs(nx - x) < 1e-13 * Math.max(1, Math.abs(x))) { x = nx; if (Math.abs(f(x)) < 1e-9 * scale) return x; break; }
+    x = nx;
+  }
+  // balayage
+  const grid = [-0.9999, -0.999, -0.99, -0.95, -0.9, -0.8, -0.6, -0.4, -0.25, -0.1, -0.05, -0.01, 0, 0.001, 0.01, 0.025, 0.05, 0.075, 0.1, 0.15, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 5, 10, 20, 50, 100, 1000];
+  const br = [];
+  for (let k = 0; k < grid.length - 1; k++) {
+    const a = grid[k], b = grid[k + 1], fa = f(a), fb = f(b);
+    if (isFinite(fa) && isFinite(fb) && (fa === 0 || fa * fb < 0)) br.push([a, b, fa]);
+  }
+  if (!br.length) return null;
+  br.sort((p, q) => Math.min(Math.abs(p[0]), Math.abs(p[1])) - Math.min(Math.abs(q[0]), Math.abs(q[1])));
+  let [a, b, fa] = br[0];
+  if (fa === 0) return a;
+  for (let k = 0; k < 300; k++) {
+    const m = (a + b) / 2, fm = f(m);
+    if (fm === 0 || (b - a) / 2 < 1e-15) return m;
+    if (fa * fm < 0) b = m; else { a = m; fa = fm; }
+  }
+  return (a + b) / 2;
+}
+
+/* ---------- Cash-flows ---------- */
+function cfSeries(cf) { // liste complète des flux période par période (t = 0..N)
+  const s = [cf.CF0];
+  for (const g of cf.fl) for (let k = 0; k < g.f; k++) s.push(g.c);
+  return s;
+}
+function npvAt(cf, i) {
+  let sum = cf.CF0, t = 0;
+  const v = 1 / (1 + i);
+  for (const g of cf.fl) {
+    const a = Math.abs(i) < 1e-14 ? g.f : Math.pow(v, t) * v * (1 - Math.pow(v, g.f)) / (1 - v);
+    sum += g.c * a;
+    t += g.f;
+  }
+  return sum;
+}
+const cfN = cf => cf.fl.reduce((s, g) => s + g.f, 0);
+function cfIRR(cf) {
+  const s = [cf.CF0, ...cf.fl.map(g => g.c)].filter(x => x !== 0);
+  let ch = 0; for (let k = 1; k < s.length; k++) if (Math.sign(s[k]) !== Math.sign(s[k - 1])) ch++;
+  if (ch === 0) E(5);
+  const r = findRoot(i => npvAt(cf, i), 0.1, Math.max(1, ...s.map(Math.abs)));
+  if (r === null) E(7);
+  return r * 100;
+}
+function payback(cf, i) { // i = null : non actualisé
+  const s = cfSeries(cf);
+  let cum = s[0];
+  if (cum >= 0 && s.slice(1).every(x => x >= 0)) return 0;
+  for (let t = 1; t < s.length; t++) {
+    const c = i === null ? s[t] : s[t] / Math.pow(1 + i, t);
+    const prev = cum; cum += c;
+    if (prev < 0 && cum >= 0) return t - 1 + (-prev) / c;
+  }
+  E(5);
+}
+function cfMOD(cf) {
+  const s = cfSeries(cf), N = s.length - 1;
+  if (N < 1) E(5);
+  const fr = cf.I / 100, rr = cf.RI / 100;
+  let pv = 0, fv = 0;
+  s.forEach((c, t) => { if (c < 0) pv += c / Math.pow(1 + fr, t); else if (c > 0) fv += c * Math.pow(1 + rr, N - t); });
+  if (pv === 0 || fv === 0) E(5);
+  return (Math.pow(fv / -pv, 1 / N) - 1) * 100;
+}
+
+/* ---------- Obligations ---------- */
+function bondSetup(b) {
+  if (!validDate(b.SDT) || !validDate(b.RDT) || cmpDate(b.RDT, b.SDT) <= 0) E(6);
+  const M = b.two ? 2 : 1, step = 12 / M, eom = b.RDT.d === dim(b.RDT.y, b.RDT.m);
+  let k = 0, pcd = b.RDT, ncd = null;
+  while (cmpDate(pcd, b.SDT) > 0) { ncd = pcd; k++; pcd = addMonths(b.RDT, -k * step, eom); }
+  const N = k; // coupons restant (NCD..RDT)
+  let E_, A, DSC, DSR;
+  if (b.ACT) { E_ = dayNum(ncd) - dayNum(pcd); A = dayNum(b.SDT) - dayNum(pcd); DSC = dayNum(ncd) - dayNum(b.SDT); DSR = dayNum(b.RDT) - dayNum(b.SDT); }
+  else { E_ = 360 / M; A = days360(pcd, b.SDT); DSC = E_ - A; DSR = days360(b.SDT, b.RDT); }
+  return { M, N, E: E_, A, DSC, DSR, R: b.CPN / 100, RV: b.RV };
+}
+function bondPrice(s, Y) {
+  const c = 100 * s.R / s.M;
+  if (s.N <= 1) return (s.RV + c) / (1 + (s.DSR / s.E) * (Y / s.M)) - (s.A / s.E) * c;
+  const q = 1 + Y / s.M, t0 = s.DSC / s.E;
+  let p = s.RV / Math.pow(q, s.N - 1 + t0);
+  for (let k = 1; k <= s.N; k++) p += c / Math.pow(q, k - 1 + t0);
+  return p - c * s.A / s.E;
+}
+function bondAI(s) { return 100 * s.R / s.M * s.A / s.E; }
+function bondYield(s, P) {
+  const c = 100 * s.R / s.M;
+  if (s.N <= 1) {
+    const den = P / 100 + (s.A / s.E) * (s.R / s.M);
+    return (((s.RV / 100 + s.R / s.M) - den) / den) * (s.M * s.E / s.DSR);
+  }
+  const r = findRoot(y => bondPrice(s, y * s.M) - P, s.R / s.M || 0.02, 100);
+  if (r === null) E(7);
+  return r * s.M;
+}
+/* Duration modifiée : −(dPRI/dY)/PRI (valeur de l'exemple du guide : 1,44) */
+function bondDur(s, Y) {
+  const c = 100 * s.R / s.M, P = bondPrice(s, Y);
+  if (P === 0) E(1);
+  if (s.N <= 1) {
+    const g = s.DSR / s.E;
+    return (s.RV + c) * (g / s.M) / Math.pow(1 + g * Y / s.M, 2) / P;
+  }
+  const q = 1 + Y / s.M, t0 = s.DSC / s.E;
+  let w = (s.N - 1 + t0) * s.RV / Math.pow(q, s.N - 1 + t0);
+  for (let k = 1; k <= s.N; k++) w += (k - 1 + t0) * c / Math.pow(q, k - 1 + t0);
+  return w / (s.M * q) / P;
+}
+
+/* ---------- Amortissement (prêt) ---------- */
+function amort(t, P1, P2, dec) {
+  if (!isInt(P1) || !isInt(P2) || P1 < 1 || P2 < 1 || P1 > 9999 || P2 > 9999) E(4);
+  if (P2 < P1) E(2);
+  const i = periodRate(t), pmt = rnd(t.PMT, dec);
+  let bal = rnd(t.PV, dec), prn = 0, int = 0;
+  for (let k = 1; k <= P2; k++) {
+    const ik = (t.BGN && k === 1) ? 0 : rnd(-i * bal, dec);
+    const pk = rnd(pmt - ik, dec);
+    bal = rnd(bal + pk, dec);
+    if (k >= P1) { prn += pk; int += ik; }
+  }
+  return { BAL: fix(bal), PRN: fix(prn), INT: fix(int) };
+}
+
+/* ---------- Amortissement comptable ---------- */
+function depr(d, dateD, dec) {
+  const { m, LIF, CST, SAL } = d, YR = d.YR;
+  if (SAL > CST) E(2);
+  if (!(LIF > 0)) E(4);
+  if (m !== 'SL' && m !== 'SLF' && !isInt(LIF)) E(4);
+  if (!(YR >= 1) || !isInt(YR)) E(4);
+  if (d.M01 < 1 || d.M01 >= 13) E(4);
+  let fst;
+  if (m === 'SLF') { const dt = d.DT1; fst = days360(dt, { y: dt.y, m: 12, d: 31 }) / 360; }
+  else if (m === 'DBF') fst = (13 - Math.floor(d.M01)) / 12;
+  else fst = (13 - d.M01) / 12;
+  const base = rnd(CST - SAL, dec), rate = (d.db[m] || 200) / (100 * LIF), syd = LIF * (LIF + 1) / 2;
+  const yEnd = m === 'DBF' ? LIF : 1 + Math.ceil(LIF - fst - 1e-12);
+  let acc = 0, dep = 0;
+  for (let y = 1; y <= YR; y++) {
+    const rdv = rnd(base - acc, dec), rbv = rnd(CST - acc, dec);
+    let x;
+    if (y >= yEnd) x = rdv;
+    else switch (m) {
+      case 'SL': case 'SLF': x = base / LIF * (y === 1 ? fst : 1); break;
+      case 'SYD': x = y === 1 ? base * LIF / syd * fst : base * (LIF - y + 2 - fst) / syd; break;
+      case 'DB': x = y === 1 ? CST * rate * fst : rbv * rate; break;
+      case 'DBX': {
+        const db = y === 1 ? CST * rate * fst : rbv * rate;
+        const rem = y === 1 ? LIF : LIF - fst - (y - 2);
+        const sl = y === 1 ? base / LIF * fst : rdv / rem;
+        x = Math.max(db, sl); break;
+      }
+      case 'DBF': {
+        const db = y === 1 ? CST * rate * fst : rbv * rate;
+        const sl = y === 1 ? 0 : rdv / (LIF - y + 1);
+        x = Math.max(db, sl); break;
+      }
+    }
+    x = rnd(Math.max(0, Math.min(x, rdv)), dec);
+    dep = x; acc = rnd(acc + x, dec);
+  }
+  return { DEP: dep, RBV: rnd(CST - acc, dec), RDV: rnd(base - acc, dec) };
+}
+
+/* ---------- Statistiques ---------- */
+function statCalc(data, m) {
+  const one = m === '1-V';
+  let n = 0, sx = 0, sx2 = 0, sy = 0, sy2 = 0, sxy = 0;
+  for (const p of data) {
+    if (one) { const f = p.y; n += f; sx += f * p.x; sx2 += f * p.x * p.x; continue; }
+    let x = p.x, y = p.y;
+    if (m === 'Ln' || m === 'PWR') { if (x <= 0) E(2); x = Math.log(x); }
+    if (m === 'EXP' || m === 'PWR') { if (y <= 0) E(2); y = Math.log(y); }
+    n++; sx += x; sx2 += x * x; sy += y; sy2 += y * y; sxy += x * y;
+  }
+  const r = { n, 'Σx': sx, 'Σx²': sx2 };
+  if (n === 0) E(1);
+  r.xm = sx / n;
+  r.ox = Math.sqrt(Math.max(0, sx2 / n - r.xm * r.xm));
+  r.Sx = n > 1 ? Math.sqrt(Math.max(0, (sx2 - sx * sx / n) / (n - 1))) : NaN;
+  if (one) return r;
+  Object.assign(r, { 'Σy': sy, 'Σy²': sy2, 'Σxy': sxy });
+  r.ym = sy / n;
+  r.oy = Math.sqrt(Math.max(0, sy2 / n - r.ym * r.ym));
+  r.Sy = n > 1 ? Math.sqrt(Math.max(0, (sy2 - sy * sy / n) / (n - 1))) : NaN;
+  const den = n * sx2 - sx * sx;
+  r.b = den === 0 ? NaN : (n * sxy - sx * sy) / den;
+  r.a = (sy - r.b * sx) / n;
+  r.r = r.oy === 0 ? NaN : r.b * r.ox / r.oy;
+  if (m === 'EXP') { r.a = Math.exp(r.a); r.b = Math.exp(r.b); }
+  if (m === 'PWR') r.a = Math.exp(r.a);
+  return r;
+}
+function predictY(r, m, x) {
+  switch (m) {
+    case 'LIN': return r.a + r.b * x;
+    case 'Ln': if (x <= 0) E(2); return r.a + r.b * Math.log(x);
+    case 'EXP': return r.a * Math.pow(r.b, x);
+    case 'PWR': return r.a * Math.pow(x, r.b);
+  }
+}
+function predictX(r, m, y) {
+  switch (m) {
+    case 'LIN': if (r.b === 0) E(1); return (y - r.a) / r.b;
+    case 'Ln': if (r.b === 0) E(1); return Math.exp((y - r.a) / r.b);
+    case 'EXP': if (y / r.a <= 0) E(2); return Math.log(y / r.a) / Math.log(r.b);
+    case 'PWR': if (y / r.a <= 0) E(2); return Math.pow(y / r.a, 1 / r.b);
+  }
+}
+
+/* ---------- Fonctions mathématiques ---------- */
+function fact(x) { if (!isInt(x) || x < 0 || x > 69) E(2); let r = 1; for (let k = 2; k <= Math.round(x); k++) r *= k; return r; }
+function nPr(n, r) { if (!isInt(n) || !isInt(r) || n < 0 || r < 0 || r > n) E(2); let p = 1; for (let k = 0; k < r; k++) p *= (n - k); return p; }
+function nCr(n, r) { if (!isInt(n) || !isInt(r) || n < 0 || r < 0 || r > n) E(2); r = Math.min(r, n - r); let p = 1; for (let k = 1; k <= r; k++) p = p * (n - r + k) / k; return Math.round(p); }
+function power(a, b) {
+  if (a < 0 && !isInt(b)) E(2);
+  if (a === 0 && b < 0) E(1);
+  return Math.pow(a, b);
+}
+function apply(a, op, b) {
+  switch (op) {
+    case 'add': return fix(a + b);
+    case 'sub': return fix(a - b);
+    case 'mul': return fix(a * b);
+    case 'div': if (b === 0) E(1); return fix(a / b);
+    case 'pow': return fix(power(a, b));
+    case 'root': if (b === 0) E(1); if (a < 0) { const ib = Math.round(1 / b); if (isInt(1 / b) && Math.abs(ib) % 2 === 1) return fix(-Math.pow(-a, 1 / b)); E(2); } return fix(Math.pow(a, 1 / b));
+    case 'npr': return fix(nPr(a, b));
+    case 'ncr': return fix(nCr(a, b));
+  }
+}
+function mulberry(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+/* ===================================================================== */
+class Calc {
+  constructor(saved) {
+    this.s = defaults();
+    if (saved && saved.s) this.restore(saved);
+    this.flags = (saved && saved.flags) || {};
+    this.resetUI();
+  }
+  restore(saved) {
+    const d = defaults(), s = saved.s;
+    const merge = (a, b) => { for (const k in b) if (k in a) { if (a[k] && typeof a[k] === 'object' && !Array.isArray(a[k]) && b[k] && typeof b[k] === 'object') merge(a[k], b[k]); else a[k] = b[k]; } };
+    merge(d, s); this.s = d;
+  }
+  serialize() { return { v: 1, s: this.s, flags: this.flags }; }
+  resetUI() {
+    this.entry = null; this.x = 0; this.err = null;
+    this.frames = [[]]; this.afterOp = false;
+    this.second = false; this.inv = false; this.hyp = false;
+    this.cpt = false; this.sto = null; this.rcl = false;
+    this.ws = null; this.wi = 0; this.tvmLab = null; this.tvmFlag = ''; this.loose = false;
+    this.kArm = false; this.konst = null; this.rst = false; this.rstDone = false;
+    this.wsCache = {}; this.rng = null;
+  }
+
+  /* ---- valeur courante ---- */
+  cur() {
+    if (this.entry !== null) return fix(parseFloat(this.entry) || 0);
+    if (this.ws && !this.loose && !this.hasPending()) { const v = this.curVar(); const g = v && v.get ? v.get() : null; if (typeof g === 'number') return g; }
+    return this.x;
+  }
+  setX(v) { this.x = fix(v); this.entry = null; if (this.ws) this.loose = true; }
+  pendingCount() { return this.frames.reduce((n, f) => n + f.length, 0); }
+  hasPending() { return this.pendingCount() > 0 || this.frames.length > 1; }
+  clearPending() { this.frames = [[]]; this.afterOp = false; this.kArm = false; }
+
+  /* ---- point d'entrée : une touche ---- */
+  press(k) {
+    try { this._press(k); }
+    catch (e) {
+      if (e instanceof CalcError) { this.err = e.code; this.entry = null; this.loose = false; this.clearPending(); this.cpt = false; this.sto = null; this.rcl = false; this.second = false; this.inv = false; this.hyp = false; }
+      else throw e;
+    }
+  }
+  _press(k) {
+    if (k === '2nd') { this.second = !this.second; return; }
+    let key = k;
+    if (this.second) {
+      this.second = false;
+      const map = { cpt: 'QUIT', enter: 'SET', up: 'DEL', down: 'INS', n: 'xPY', iy: 'PY', pv: 'AMORT', pmt: 'BGN', fv: 'CLRTVM', pct: 'K', div: 'RAND', inv: 'HYP', lp: 'SIN', rp: 'COS', yx: 'TAN', mul: 'FACT', ln: 'EXP', d7: 'DATA', d8: 'STAT', d9: 'BOND', sub: 'NPR', sto: 'ROUND', d4: 'DEPR', d5: 'PCH', d6: 'BRKEVN', add: 'NCR', d1: 'DATE', d2: 'ICONV', d3: 'PROFIT', eq: 'ANS', cec: 'CLRWORK', d0: 'MEM', dot: 'FORMAT', neg: 'RESET' };
+      if (!map[k]) { this.inv = false; return; }
+      key = map[k];
+    }
+    // confirmation RESET
+    if (this.rst) {
+      this.rst = false;
+      if (key === 'enter') { this.s = defaults(); this.flags = {}; this.resetUI(); this.rstDone = true; return; }
+      if (key === 'cec') { this.ws = null; this.setX(0); return; }
+    }
+    this.rstDone = false;
+    // état d'erreur
+    if (this.err !== null) {
+      if (key === 'cec') { this.err = null; if (!this.ws) this.setX(0); else { this.entry = null; this.loose = false; } return; }
+      const passthru = ['up', 'down', 'QUIT', 'cf', 'npv', 'irr', 'n', 'iy', 'pv', 'pmt', 'fv', 'PY', 'AMORT', 'BGN', 'DATA', 'STAT', 'BOND', 'DEPR', 'PCH', 'BRKEVN', 'DATE', 'ICONV', 'PROFIT', 'MEM', 'FORMAT', 'RESET', 'CLRWORK', 'CLRTVM'];
+      if (!passthru.includes(key)) return;
+      this.err = null; this.entry = null;
+    }
+    // STO / RCL en attente
+    if (this.sto !== null) {
+      const st = this.sto;
+      if (/^d\d$/.test(key)) { const n = +key[1], v = this.cur(); this.sto = null; if (st === true) this.s.mem[n] = v; else this.s.mem[n] = apply(this.s.mem[n], st, v); this.setX(v); return; }
+      if (st === true && ['add', 'sub', 'mul', 'div', 'yx'].includes(key)) { this.sto = key === 'yx' ? 'pow' : key; return; }
+      if (st === true && key === 'RAND') { this.sto = null; this.s.seed = Math.round(Math.abs(this.cur()) * 1e6) || 1; this.rng = mulberry(this.s.seed); return; }
+      this.sto = null;
+    }
+    if (this.rcl) {
+      this.rcl = false;
+      if (/^d\d$/.test(key)) { this.setX(this.s.mem[+key[1]]); this.afterOp = false; this.tvmLab = null; return; }
+      const tv = { n: 'N', iy: 'IY', pv: 'PV', pmt: 'PMT', fv: 'FV' }[key];
+      if (tv) { this.ws = null; this.setX(this.s.tvm[tv]); this.tvmLab = tv; this.tvmFlag = this.flags['tvm.' + tv] || ''; return; }
+    }
+    const wasCpt = this.cpt; this.cpt = false;
+
+    // chiffres
+    if (/^d\d$/.test(key) || key === 'dot') return this.digit(key === 'dot' ? '.' : key[1]);
+    switch (key) {
+      case 'bksp': return this.backspace();
+      case 'neg': return this.negate();
+      case 'cec': return this.clearKey();
+      case 'add': case 'sub': case 'mul': case 'div': return this.binary(key);
+      case 'yx': this.binary(this.inv ? 'root' : 'pow'); this.inv = false; return;
+      case 'NPR': return this.binary('npr');
+      case 'NCR': return this.binary('ncr');
+      case 'lp': return this.lparen();
+      case 'rp': return this.rparen();
+      case 'eq': return this.equals();
+      case 'inv': this.inv = !this.inv; return;
+      case 'HYP': this.hyp = !this.hyp; return;
+      case 'sq': return this.unary(v => v * v);
+      case 'sqrt': return this.unary(v => { if (v < 0) E(2); return Math.sqrt(v); });
+      case 'inv1x': return this.unary(v => { if (v === 0) E(1); return 1 / v; });
+      case 'ln': { const inv = this.inv; this.inv = false; return this.unary(v => inv ? Math.exp(v) : (v <= 0 ? E(2) : Math.log(v))); }
+      case 'EXP': { const inv = this.inv; this.inv = false; return this.unary(v => inv ? (v <= 0 ? E(2) : Math.log(v)) : Math.exp(v)); }
+      case 'FACT': return this.unary(fact);
+      case 'SIN': case 'COS': case 'TAN': return this.trig(key);
+      case 'pct': return this.percent();
+      case 'K': return this.constant();
+      case 'ROUND': return this.unary(v => rnd(v, this.s.dec));
+      case 'RAND': { if (!this.rng) this.rng = this.s.seed ? mulberry(this.s.seed) : Math.random; const r = this.rng(); this.setX(Number(r.toFixed(10)) || 0.5); this.afterOp = false; return; }
+      case 'ANS': this.setX(this.s.ans); this.afterOp = false; this.tvmLab = null; return;
+      case 'sto': this.sto = true; return;
+      case 'rcl': this.rcl = true; return;
+      case 'cpt': return this.compute(wasCpt);
+      case 'enter': return this.enterKey();
+      case 'up': case 'down': return this.nav(key === 'up' ? -1 : 1);
+      case 'SET': return this.setKey();
+      case 'DEL': return this.delKey();
+      case 'INS': return this.insKey();
+      case 'QUIT': this.ws = null; this.clearPending(); this.setX(0); this.tvmLab = null; this.inv = this.hyp = false; return;
+      case 'n': case 'iy': case 'pv': case 'pmt': case 'fv': return this.tvmKey({ n: 'N', iy: 'IY', pv: 'PV', pmt: 'PMT', fv: 'FV' }[key], wasCpt);
+      case 'xPY': this.finishPending(); this.setX(this.cur() * this.s.tvm.PY); this.tvmLab = null; return;
+      case 'CLRTVM': { const t = this.s.tvm; t.N = t.IY = t.PV = t.PMT = t.FV = 0; this.clearFlags('tvm'); if (!this.ws) { this.setX(0); this.tvmLab = null; } return; }
+      case 'CLRWORK': return this.clrWork();
+      case 'RESET': this.rst = true; this.ws = null; this.entry = null; this.clearPending(); return;
+      case 'cf': return this.open('CF');
+      case 'npv': return this.open('NPV');
+      case 'irr': return this.open('IRR');
+      case 'PY': case 'AMORT': case 'BGN': case 'DATA': case 'STAT': case 'BOND': case 'DEPR': case 'PCH': case 'BRKEVN': case 'DATE': case 'ICONV': case 'PROFIT': case 'MEM': case 'FORMAT':
+        return this.open(key);
+    }
+  }
+
+  /* ---- saisie ---- */
+  digit(c) {
+    this.tvmLab = null;
+    if (this.entry === null) { this.entry = c === '.' ? '0.' : c; this.afterOp = false; return; }
+    if (c === '.' && this.entry.includes('.')) return;
+    const nd = this.entry.replace(/[^0-9]/g, '').length;
+    if (c !== '.' && nd >= 10) return;
+    if (this.entry === '0' && c !== '.') this.entry = c;
+    else if (this.entry === '-0' && c !== '.') this.entry = '-' + c;
+    else this.entry += c;
+  }
+  backspace() {
+    if (this.entry === null) return;
+    this.entry = this.entry.slice(0, -1);
+    if (this.entry === '' || this.entry === '-') this.entry = '0';
+  }
+  negate() {
+    if (this.entry !== null) { this.entry = this.entry[0] === '-' ? this.entry.slice(1) : '-' + this.entry; return; }
+    this.setX(-this.x); this.tvmLab = null;
+  }
+  clearKey() {
+    this.inv = this.hyp = false; this.sto = null; this.rcl = false;
+    if (this.ws) { const had = this.entry !== null || this.loose || this.hasPending(); this.clearPending(); this.loose = false; this.entry = had ? '0' : null; return; }
+    if (this.entry !== null && this.entry !== '0') { this.entry = '0'; return; }
+    this.clearPending(); this.konst = null; this.setX(0); this.tvmLab = null;
+  }
+
+  /* ---- opérations ---- */
+  binary(op) {
+    this.tvmLab = null; this.konst = null;
+    const top = this.frames[this.frames.length - 1];
+    let v;
+    if (this.afterOp && top.length) v = top.pop().v; else v = this.cur();
+    if (!this.s.aos) { if (top.length) { const p = top.pop(); v = apply(p.v, p.op, v); } }
+    else while (top.length && PREC[top[top.length - 1].op] >= PREC[op]) { const p = top.pop(); v = apply(p.v, p.op, v); }
+    top.push({ v, op });
+    if (this.pendingCount() > 8) E(3);
+    this.setX(v); this.afterOp = true;
+  }
+  reduceFrame(f, v) { while (f.length) { const p = f.pop(); v = apply(p.v, p.op, v); } return v; }
+  finishPending() {
+    if (!this.hasPending()) return this.cur();
+    let v = this.cur();
+    for (let i = this.frames.length - 1; i >= 0; i--) v = this.reduceFrame(this.frames[i], v);
+    this.frames = [[]]; this.afterOp = false; this.setX(v); return v;
+  }
+  equals() {
+    this.tvmLab = null;
+    const top = this.frames[this.frames.length - 1];
+    if (this.kArm && top.length) { const p = top[top.length - 1]; this.konst = { op: p.op, b: this.cur() }; this.kArm = false; }
+    else if (this.konst && !this.hasPending()) { const v = apply(this.cur(), this.konst.op, this.konst.b); this.setX(v); this.s.ans = v; return; }
+    const v = this.finishPending();
+    this.setX(v); this.s.ans = this.x; this.afterOp = false;
+  }
+  lparen() {
+    if (this.frames.length > 15) E(3);
+    this.frames.push([]); this.entry = null; this.afterOp = false; this.tvmLab = null;
+  }
+  rparen() {
+    if (this.frames.length < 2) return;
+    let v = this.reduceFrame(this.frames.pop(), this.cur());
+    this.setX(v); this.afterOp = false;
+  }
+  unary(fn) {
+    const r = fix(fn(this.cur()));
+    this.setX(r); this.s.ans = r; this.afterOp = false; this.tvmLab = null;
+  }
+  trig(name) {
+    const inv = this.inv, hyp = this.hyp, rad = this.s.rad; this.inv = this.hyp = false;
+    const toR = v => rad ? v : v * Math.PI / 180, fromR = v => rad ? v : v * 180 / Math.PI;
+    const z = v => Math.abs(v) < 1e-13 ? 0 : v;
+    this.unary(v => {
+      if (hyp) {
+        if (!inv) return { SIN: Math.sinh, COS: Math.cosh, TAN: Math.tanh }[name](v);
+        if (name === 'COS' && v < 1) E(2);
+        if (name === 'TAN' && Math.abs(v) >= 1) E(2);
+        return { SIN: Math.asinh, COS: Math.acosh, TAN: Math.atanh }[name](v);
+      }
+      if (inv) {
+        if (name !== 'TAN' && Math.abs(v) > 1) E(2);
+        return fromR({ SIN: Math.asin, COS: Math.acos, TAN: Math.atan }[name](v));
+      }
+      let a = toR(v);
+      if (!rad) { const m = ((v % 360) + 360) % 360; if (name === 'TAN' && (m === 90 || m === 270)) E(2); if (name === 'SIN' && (m === 0 || m === 180)) return 0; if (name === 'COS' && (m === 90 || m === 270)) return 0; }
+      if (name === 'TAN' && Math.abs(Math.cos(a)) < 1e-15) E(2);
+      return z({ SIN: Math.sin, COS: Math.cos, TAN: Math.tan }[name](a));
+    });
+  }
+  percent() {
+    const v = this.cur(), top = this.frames[this.frames.length - 1];
+    let r = v / 100;
+    if (top.length && !this.afterOp) { const p = top[top.length - 1]; if (p.op === 'add' || p.op === 'sub') r = p.v * v / 100; }
+    this.setX(fix(r)); this.tvmLab = null;
+  }
+  constant() { const top = this.frames[this.frames.length - 1]; if (top.length) this.kArm = true; }
+
+  /* ---- TVM ---- */
+  tvmKey(k, compute) {
+    this.ws = null;
+    const t = this.s.tvm;
+    if (compute) {
+      const v = fix(tvmCompute(t, k));
+      t[k] = v; this.setFlag('tvm', k, '*'); this.s.ans = v;
+    } else {
+      const v = this.finishPending();
+      t[k] = fix(v); this.clearFlags('tvm', '*');
+    }
+    this.setX(t[k]); this.tvmLab = k; this.tvmFlag = this.flags['tvm.' + k] || ''; this.afterOp = false;
+  }
+  compute(wasCpt) {
+    if (!this.ws) { this.cpt = !wasCpt; this.finishPending(); return; }
+    const v = this.curVar();
+    if (!v) return;
+    if (v.inc) { this.entry = null; this.loose = false; this.clearPending(); v.inc(); this.inputChanged(this.group(), v.id); return; }
+    if (!v.compute || !['c', 'ec', 'dc'].includes(v.kind)) return;
+    this.entry = null; this.loose = false; this.clearPending();
+    v.compute();
+    this.clearFlags(this.group(), 'Δ');
+    this.setFlag(this.group(), v.id, '*');
+    const val = v.get(); if (typeof val === 'number') this.s.ans = val;
+    this.afterCompute();
+  }
+  afterCompute() { this.wsCache = {}; }
+
+  /* ---- drapeaux Δ / * ---- */
+  setFlag(g, id, f) { this.flags[g + '.' + id] = f; }
+  clearFlags(g, which) { for (const k of Object.keys(this.flags)) if (k.startsWith(g + '.') && (!which || this.flags[k] === which)) delete this.flags[k]; }
+  inputChanged(g, id) { this.clearFlags(g, '*'); this.setFlag(g, id, 'Δ'); this.wsCache = {}; }
+
+  /* ---- feuilles de calcul ---- */
+  group() { return { CF: 'cf', NPV: 'cf', IRR: 'cf', PY: 'tvm', BGN: 'tvm', AMORT: 'am' }[this.ws] || this.ws; }
+  open(ws) {
+    this.clearPending(); this.entry = null; this.tvmLab = null; this.inv = this.hyp = false;
+    if (ws === 'BGN' && this.ws === 'BGN') { /* reste */ }
+    this.ws = ws; this.wi = 0; this.wsCache = {}; this.loose = false;
+    this.touchAuto();
+  }
+  vars() { return this.buildVars(this.ws); }
+  curVar() { const v = this.vars(); if (!v.length) return null; if (this.wi >= v.length) this.wi = v.length - 1; return v[this.wi]; }
+  nav(d) {
+    if (!this.ws) return;
+    const n = this.vars().length;
+    this.entry = null; this.clearPending(); this.wsCache = {}; this.loose = false;
+    this.wi = (this.wi + d + n) % n;
+    this.touchAuto();
+  }
+  touchAuto() { const v = this.curVar(); if (v && v.kind === 'a') { const r = v.get(); if (typeof r === 'number') this.s.ans = r; } }
+  setKey() {
+    if (!this.ws) return;
+    const v = this.curVar();
+    if (v && v.toggle) { this.entry = null; this.loose = false; this.clearPending(); v.toggle(); this.clearFlags(this.group(), '*'); this.wsCache = {}; }
+  }
+  enterKey() {
+    if (!this.ws) return;
+    const v = this.curVar();
+    if (!v || !v.set) { this.entry = null; this.loose = false; return; }
+    if (this.entry === null && !this.loose && !this.hasPending()) return;
+    if (v.kind === 'd' || v.kind === 'dc') {
+      const str = this.entry !== null ? this.entry : this.cur().toFixed(4);
+      this.clearPending();
+      const d = this.parseDate(str);
+      v.set(d); this.entry = null; this.loose = false; this.inputChanged(this.group(), v.id); return;
+    }
+    const val = this.finishPending();
+    this.entry = null; this.loose = false;
+    v.set(fix(val));
+    this.inputChanged(this.group(), v.id);
+  }
+  parseDate(str) {
+    str = String(str);
+    if (str[0] === '-') E(6);
+    let [a, b = ''] = str.split('.');
+    b = (b + '0000').slice(0, 4);
+    const p = +a, q = +b.slice(0, 2), yy = +b.slice(2, 4);
+    const y = yy < 50 ? 2000 + yy : 1900 + yy;
+    const d = this.s.dateEU ? { y, m: q, d: p } : { y, m: p, d: q };
+    if (!validDate(d)) E(6);
+    return d;
+  }
+  delKey() {
+    if (this.ws === 'CF') {
+      const v = this.curVar(); if (!v || v.flow === undefined || v.flow >= this.s.cf.fl.length) return;
+      this.s.cf.fl.splice(v.flow, 1); this.wi = 1 + 2 * Math.min(v.flow, this.s.cf.fl.length); this.inputChanged('cf', 'fl'); this.entry = null; return;
+    }
+    if (this.ws === 'DATA') {
+      const v = this.curVar(); if (!v || v.pt === undefined || v.pt >= this.s.data.length) return;
+      this.s.data.splice(v.pt, 1); this.wi = 2 * Math.min(v.pt, this.s.data.length); this.inputChanged('data', 'pt'); this.entry = null;
+    }
+  }
+  insKey() {
+    if (this.ws === 'CF') {
+      const v = this.curVar(); if (!v || v.flow === undefined || v.flow >= this.s.cf.fl.length) return;
+      if (this.s.cf.fl.length >= 32) E(4);
+      this.s.cf.fl.splice(v.flow, 0, { c: 0, f: 1 }); this.wi = 1 + 2 * v.flow; this.inputChanged('cf', 'fl'); this.entry = null; return;
+    }
+    if (this.ws === 'DATA') {
+      const v = this.curVar(); if (!v || v.pt === undefined || v.pt >= this.s.data.length) return;
+      if (this.s.data.length >= 50) E(4);
+      this.s.data.splice(v.pt, 0, { x: 0, y: 1 }); this.wi = 2 * v.pt; this.inputChanged('data', 'pt'); this.entry = null;
+    }
+  }
+  clrWork() {
+    const s = this.s, d = defaults();
+    this.entry = null; this.clearPending();
+    switch (this.ws) {
+      case 'CF': case 'NPV': case 'IRR': s.cf = d.cf; this.clearFlags('cf'); break;
+      case 'PY': s.tvm.PY = 1; s.tvm.CY = 1; break;
+      case 'BGN': s.tvm.BGN = false; break;
+      case 'AMORT': s.am = d.am; this.clearFlags('am'); break;
+      case 'BOND': s.bond = d.bond; this.clearFlags('BOND'); break;
+      case 'DEPR': Object.assign(s.depr, { LIF: 1, YR: 1, CST: 0, SAL: 0 }); this.clearFlags('DEPR'); break;
+      case 'DATA': case 'STAT': s.data = []; s.stat.XP = s.stat.YP = 0; this.clearFlags('DATA'); this.clearFlags('STAT'); break;
+      case 'PCH': s.pc = d.pc; this.clearFlags('PCH'); break;
+      case 'ICONV': s.ic = d.ic; this.clearFlags('ICONV'); break;
+      case 'DATE': s.date = d.date; this.clearFlags('DATE'); break;
+      case 'PROFIT': s.pr = d.pr; this.clearFlags('PROFIT'); break;
+      case 'BRKEVN': s.be = d.be; this.clearFlags('BRKEVN'); break;
+      case 'MEM': s.mem = d.mem; break;
+      case 'FORMAT': Object.assign(s, { dec: 2, rad: false, dateEU: false, sepEU: false, aos: false }); break;
+      default: if (!this.ws) { this.setX(0); this.tvmLab = null; } return;
+    }
+    this.wsCache = {};
+    if (this.ws === 'CF') this.wi = 0;
+  }
+
+  /* ---- définitions des variables de chaque feuille ---- */
+  buildVars(ws) {
+    const s = this.s, V = [];
+    const num = (id, label, obj, key, kind, opt = {}) => V.push(Object.assign({ id, label, kind, get: () => obj[key], set: kind === 'c' || kind === 'a' ? null : (v => { if (opt.check) opt.check(v); obj[key] = v; if (opt.after) opt.after(v); }) }, opt));
+    const auto = (id, label, fn, opt = {}) => V.push(Object.assign({ id, label, kind: 'a', get: () => { if (!(id in this.wsCache)) this.wsCache[id] = fn(); return this.wsCache[id]; } }, opt));
+    const setting = (id, label, toggle, opt = {}) => V.push(Object.assign({ id, label, kind: 's', toggle }, opt));
+    const pos = v => { if (!(v > 0)) E(4); };
+    switch (ws) {
+      case 'PY': {
+        const t = s.tvm;
+        num('PY', 'P/Y', t, 'PY', 'e', { check: pos, after: v => { t.CY = v; } });
+        num('CY', 'C/Y', t, 'CY', 'e', { check: pos });
+        break;
+      }
+      case 'BGN': setting('BGN', () => s.tvm.BGN ? 'BGN' : 'END', () => { s.tvm.BGN = !s.tvm.BGN; }); break;
+      case 'AMORT': {
+        const a = s.am, chk = v => { if (!isInt(v) || v < 1 || v > 9999) E(4); };
+        num('P1', 'P1', a, 'P1', 'e', { check: chk, inc: () => { const w = a.P2 - a.P1 + 1; a.P1 = a.P2 + 1; a.P2 = a.P2 + w; if (a.P2 > 9999) E(4); } });
+        num('P2', 'P2', a, 'P2', 'e', { check: chk });
+        const r = () => amort(s.tvm, a.P1, a.P2, s.dec);
+        auto('BAL', 'BAL', () => r().BAL); auto('PRN', 'PRN', () => r().PRN); auto('INT', 'INT', () => r().INT);
+        break;
+      }
+      case 'CF': {
+        const cf = s.cf;
+        num('CF0', 'CF0', cf, 'CF0', 'e');
+        cf.fl.forEach((g, i) => {
+          const nn = String(i + 1).padStart(2, '0');
+          V.push({ id: 'C' + nn, label: 'C' + nn, kind: 'e', flow: i, get: () => g.c, set: v => { g.c = v; } });
+          V.push({ id: 'F' + nn, label: 'F' + nn, kind: 'e', flow: i, get: () => g.f, set: v => { if (!isInt(v) || v < 1 || v > 9999) E(4); g.f = Math.round(v); } });
+        });
+        if (cf.fl.length < 32) {
+          const i = cf.fl.length, nn = String(i + 1).padStart(2, '0');
+          V.push({ id: 'C' + nn, label: 'C' + nn, kind: 'e', flow: i, get: () => 0, set: v => { cf.fl.push({ c: v, f: 1 }); } });
+        }
+        break;
+      }
+      case 'NPV': {
+        const cf = s.cf;
+        num('I', 'I', cf, 'I', 'e');
+        const npv = () => fix(npvAt(cf, cf.I / 100));
+        V.push({ id: 'NPV', label: 'NPV', kind: 'c', get: () => this.cfRes.NPV ?? 0, compute: () => { this.cfRes.NPV = npv(); } });
+        V.push({ id: 'NFV', label: 'NFV', kind: 'c', get: () => this.cfRes.NFV ?? 0, compute: () => { this.cfRes.NFV = fix(npv() * Math.pow(1 + cf.I / 100, cfN(cf))); } });
+        V.push({ id: 'PB', label: 'PB', kind: 'c', get: () => this.cfRes.PB ?? 0, compute: () => { this.cfRes.PB = fix(payback(cf, null)); } });
+        V.push({ id: 'DPB', label: 'DPB', kind: 'c', get: () => this.cfRes.DPB ?? 0, compute: () => { this.cfRes.DPB = fix(payback(cf, cf.I / 100)); } });
+        break;
+      }
+      case 'IRR': {
+        const cf = s.cf;
+        V.push({ id: 'IRR', label: 'IRR', kind: 'c', get: () => this.cfRes.IRR ?? 0, compute: () => { this.cfRes.IRR = fix(cfIRR(cf)); } });
+        num('RI', 'RI', cf, 'RI', 'e');
+        V.push({ id: 'MOD', label: 'MOD', kind: 'c', get: () => this.cfRes.MOD ?? 0, compute: () => { this.cfRes.MOD = fix(cfMOD(cf)); } });
+        break;
+      }
+      case 'BOND': {
+        const b = s.bond;
+        V.push({ id: 'SDT', label: 'SDT', kind: 'd', get: () => b.SDT, set: d => { b.SDT = d; } });
+        num('CPN', 'CPN', b, 'CPN', 'e', { check: v => { if (v < 0) E(4); } });
+        V.push({ id: 'RDT', label: 'RDT', kind: 'd', get: () => b.RDT, set: d => { b.RDT = d; } });
+        num('RV', 'RV', b, 'RV', 'e', { check: v => { if (!(v > 0)) E(4); } });
+        setting('ACT', () => b.ACT ? 'ACT' : '360', () => { b.ACT = !b.ACT; });
+        setting('two', () => b.two ? '2/Y' : '1/Y', () => { b.two = !b.two; });
+        num('YLD', 'YLD', b, 'YLD', 'ec', { compute: () => { b.YLD = fix(bondYield(bondSetup(b), b.PRI) * 100); } });
+        num('PRI', 'PRI', b, 'PRI', 'ec', { check: v => { if (!(v > 0)) E(4); }, compute: () => { b.PRI = fix(bondPrice(bondSetup(b), b.YLD / 100)); } });
+        auto('AI', 'AI', () => fix(bondAI(bondSetup(b))));
+        auto('DUR', 'DUR', () => fix(bondDur(bondSetup(b), b.YLD / 100)));
+        break;
+      }
+      case 'DEPR': {
+        const d = s.depr, eu = s.dateEU || s.sepEU;
+        const list = eu ? ['SL', 'SLF', 'SYD', 'DB', 'DBX', 'DBF'] : ['SL', 'SYD', 'DB', 'DBX'];
+        if (!list.includes(d.m)) d.m = 'SL';
+        const hasDB = ['DB', 'DBX', 'DBF'].includes(d.m);
+        V.push({ id: 'M', label: () => d.m, kind: hasDB ? 'se' : 's', toggle: () => { d.m = list[(list.indexOf(d.m) + 1) % list.length]; }, get: hasDB ? () => d.db[d.m] : null, set: hasDB ? v => { if (!(v > 0)) E(4); d.db[d.m] = v; } : null });
+        num('LIF', 'LIF', d, 'LIF', 'e', { check: v => { if (!(v > 0)) E(4); } });
+        num('M01', 'M01', d, 'M01', 'e', { check: v => { if (v < 1 || v >= 13) E(4); } });
+        if (d.m === 'SLF') V.push({ id: 'DT1', label: 'DT1', kind: 'd', get: () => d.DT1, set: v => { d.DT1 = v; } });
+        num('CST', 'CST', d, 'CST', 'e');
+        num('SAL', 'SAL', d, 'SAL', 'e');
+        num('YR', 'YR', d, 'YR', 'e', { check: v => { if (!isInt(v) || v < 1) E(4); }, inc: () => { d.YR = Math.round(d.YR) + 1; } });
+        const r = () => depr(d, null, s.dec);
+        auto('DEP', 'DEP', () => r().DEP); auto('RBV', 'RBV', () => r().RBV); auto('RDV', 'RDV', () => r().RDV);
+        break;
+      }
+      case 'DATA': {
+        s.data.forEach((p, i) => {
+          const nn = String(i + 1).padStart(2, '0');
+          V.push({ id: 'X' + nn, label: 'X' + nn, kind: 'e', pt: i, get: () => p.x, set: v => { p.x = v; } });
+          V.push({ id: 'Y' + nn, label: 'Y' + nn, kind: 'e', pt: i, get: () => p.y, set: v => { p.y = v; } });
+        });
+        if (s.data.length < 50) {
+          const i = s.data.length, nn = String(i + 1).padStart(2, '0');
+          V.push({ id: 'X' + nn, label: 'X' + nn, kind: 'e', pt: i, get: () => 0, set: v => { s.data.push({ x: v, y: 1 }); } });
+        }
+        break;
+      }
+      case 'STAT': {
+        const st = s.stat, list = ['LIN', 'Ln', 'EXP', 'PWR', '1-V'];
+        setting('M', () => st.m, () => { st.m = list[(list.indexOf(st.m) + 1) % list.length]; });
+        const R = () => { if (!this.wsCache._st) this.wsCache._st = statCalc(s.data, st.m); return this.wsCache._st; };
+        const g = k => () => { const v = R()[k]; if (!isFinite(v)) E(1); return fix(v); };
+        auto('n', 'n', g('n'));
+        auto('xm', 'x̄', g('xm')); auto('Sx', 'Sx', g('Sx')); auto('ox', 'σx', g('ox'));
+        if (st.m !== '1-V') {
+          auto('ym', 'ȳ', g('ym')); auto('Sy', 'Sy', g('Sy')); auto('oy', 'σy', g('oy'));
+          auto('a', 'a', g('a')); auto('b', 'b', g('b')); auto('r', 'r', g('r'));
+          num('XP', "X'", st, 'XP', 'ec', { compute: () => { st.XP = fix(predictX(R(), st.m, st.YP)); } });
+          num('YP', "Y'", st, 'YP', 'ec', { compute: () => { st.YP = fix(predictY(R(), st.m, st.XP)); } });
+        }
+        auto('Σx', 'Σx', g('Σx')); auto('Σx²', 'Σx²', g('Σx²'));
+        if (st.m !== '1-V') { auto('Σy', 'Σy', g('Σy')); auto('Σy²', 'Σy²', g('Σy²')); auto('Σxy', 'Σxy', g('Σxy')); }
+        break;
+      }
+      case 'PCH': {
+        const p = s.pc;
+        num('OLD', 'OLD', p, 'OLD', 'ec', { compute: () => { const q = Math.pow(1 + p.CH / 100, p.PD); if (q === 0) E(1); p.OLD = fix(p.NEW / q); } });
+        num('NEW', 'NEW', p, 'NEW', 'ec', { compute: () => { p.NEW = fix(p.OLD * Math.pow(1 + p.CH / 100, p.PD)); } });
+        num('CH', '%CH', p, 'CH', 'ec', { compute: () => { if (p.OLD === 0 || p.PD === 0) E(1); const r = p.NEW / p.OLD; if (r < 0) E(2); p.CH = fix((Math.pow(r, 1 / p.PD) - 1) * 100); } });
+        num('PD', '#PD', p, 'PD', 'ec', { compute: () => { if (p.OLD === 0) E(1); const r = p.NEW / p.OLD; if (r <= 0 || p.CH <= -100) E(2); if (p.CH === 0) E(1); p.PD = fix(Math.log(r) / Math.log(1 + p.CH / 100)); } });
+        break;
+      }
+      case 'ICONV': {
+        const c = s.ic;
+        num('NOM', 'NOM', c, 'NOM', 'ec', { compute: () => { c.NOM = fix(100 * c.CY * (Math.pow(1 + c.EFF / 100, 1 / c.CY) - 1)); } });
+        num('EFF', 'EFF', c, 'EFF', 'ec', { compute: () => { c.EFF = fix(100 * (Math.pow(1 + c.NOM / (100 * c.CY), c.CY) - 1)); } });
+        num('CY', 'C/Y', c, 'CY', 'e', { check: pos });
+        break;
+      }
+      case 'DATE': {
+        const d = s.date;
+        const cmp = () => d.ACT ? dayNum(d.DT2) - dayNum(d.DT1) : days360(d.DT1, d.DT2);
+        const add360 = (dt, n) => { let t = dt.y * 360 + (dt.m - 1) * 30 + Math.min(dt.d, 30) - 1 + n; const y = Math.floor(t / 360); t -= y * 360; const m = Math.floor(t / 30) + 1, dd = t % 30 + 1; return { y, m, d: Math.min(dd, dim(y, m)) }; };
+        const shift = (dt, n) => { const r = d.ACT ? fromNum(dayNum(dt) + Math.round(n)) : add360(dt, Math.round(n)); if (!validDate(r)) E(6); return r; };
+        V.push({ id: 'DT1', label: 'DT1', kind: 'dc', dow: true, get: () => d.DT1, set: v => { d.DT1 = v; }, compute: () => { d.DT1 = shift(d.DT2, -d.DBD); } });
+        V.push({ id: 'DT2', label: 'DT2', kind: 'dc', dow: true, get: () => d.DT2, set: v => { d.DT2 = v; }, compute: () => { d.DT2 = shift(d.DT1, d.DBD); } });
+        num('DBD', 'DBD', d, 'DBD', 'ec', { compute: () => { d.DBD = cmp(); } });
+        setting('ACT', () => d.ACT ? 'ACT' : '360', () => { d.ACT = !d.ACT; });
+        break;
+      }
+      case 'PROFIT': {
+        const p = s.pr;
+        num('CST', 'CST', p, 'CST', 'ec', { compute: () => { p.CST = fix(p.SEL * (1 - p.MAR / 100)); } });
+        num('SEL', 'SEL', p, 'SEL', 'ec', { compute: () => { if (p.MAR === 100) E(1); p.SEL = fix(p.CST / (1 - p.MAR / 100)); } });
+        num('MAR', 'MAR', p, 'MAR', 'ec', { compute: () => { if (p.SEL === 0) E(1); p.MAR = fix((p.SEL - p.CST) / p.SEL * 100); } });
+        break;
+      }
+      case 'BRKEVN': {
+        const b = s.be;
+        num('FC', 'FC', b, 'FC', 'ec', { compute: () => { b.FC = fix(b.P * b.Q - b.VC * b.Q - b.PFT); } });
+        num('VC', 'VC', b, 'VC', 'ec', { compute: () => { if (b.Q === 0) E(1); b.VC = fix(b.P - (b.PFT + b.FC) / b.Q); } });
+        num('P', 'P', b, 'P', 'ec', { compute: () => { if (b.Q === 0) E(1); b.P = fix((b.PFT + b.FC) / b.Q + b.VC); } });
+        num('PFT', 'PFT', b, 'PFT', 'ec', { compute: () => { b.PFT = fix(b.P * b.Q - (b.FC + b.VC * b.Q)); } });
+        num('Q', 'Q', b, 'Q', 'ec', { compute: () => { if (b.P === b.VC) E(1); b.Q = fix((b.FC + b.PFT) / (b.P - b.VC)); } });
+        break;
+      }
+      case 'MEM': for (let i = 0; i < 10; i++) num('M' + i, 'M' + i, s.mem, i, 'e'); break;
+      case 'FORMAT': {
+        num('DEC', 'DEC', s, 'dec', 'e', { int: true, check: v => { if (!isInt(v) || v < 0 || v > 9) E(4); }, after: v => { s.dec = Math.round(v); } });
+        setting('ang', () => s.rad ? 'RAD' : 'DEG', () => { s.rad = !s.rad; });
+        setting('df', () => s.dateEU ? 'EUR' : 'US', () => { s.dateEU = !s.dateEU; }, { sample: 'date' });
+        setting('sep', () => s.sepEU ? 'EUR' : 'US', () => { s.sepEU = !s.sepEU; }, { sample: 'sep' });
+        setting('meth', () => s.aos ? 'AOS' : 'Chn', () => { s.aos = !s.aos; this.clearPending(); });
+        break;
+      }
+    }
+    return V;
+  }
+  get cfRes() { return this.s.cf.res; }
+
+  /* ---- vue pour l'affichage ---- */
+  view() {
+    const s = this.s;
+    const ind = { second: this.second, inv: this.inv, hyp: this.hyp, compute: false, enter: false, set: false, up: false, down: false, del: false, ins: false, bgn: s.tvm.BGN, rad: s.rad };
+    const out = { label: '', eq: false, flag: '', kind: 'num', value: 0, text: '', ind, entry: null };
+    if (this.rstDone) { out.label = 'RST'; out.value = 0; return out; }
+    if (this.rst) { out.label = 'RST'; out.kind = 'text'; out.text = '?'; ind.enter = true; return out; }
+    if (this.err !== null) { out.kind = 'text'; out.text = 'Error ' + this.err; return out; }
+    if (!this.ws) {
+      ind.compute = this.cpt;
+      if (this.entry !== null) { out.entry = this.entry; return out; }
+      out.value = this.x;
+      if (this.tvmLab) { out.label = { N: 'N', IY: 'I/Y', PV: 'PV', PMT: 'PMT', FV: 'FV' }[this.tvmLab]; out.eq = true; out.flag = this.flags['tvm.' + this.tvmLab] || ''; }
+      return out;
+    }
+    const vars = this.vars(), v = this.curVar();
+    if (!v) return out;
+    ind.up = ind.down = vars.length > 1;
+    if (this.ws === 'CF' && v.flow !== undefined) { ind.del = v.flow < s.cf.fl.length; ind.ins = v.flow < s.cf.fl.length; }
+    if (this.ws === 'DATA' && v.pt !== undefined) { ind.del = v.pt < s.data.length; ind.ins = v.pt < s.data.length; }
+    if (this.ws === 'CF' && v.id === 'CF0') { ind.ins = false; }
+    out.label = typeof v.label === 'function' ? v.label() : v.label;
+    ind.enter = ['e', 'ec', 'd', 'dc', 'se'].includes(v.kind);
+    ind.compute = ['c', 'ec', 'dc'].includes(v.kind) || !!v.inc;
+    ind.set = v.kind === 's' || v.kind === 'se';
+    if (this.entry !== null) { out.entry = this.entry; out.eq = false; out.flag = ''; return out; }
+    if (this.hasPending() || this.afterOp || this.loose) { out.value = this.x; return out; }
+    out.flag = this.flags[this.group() + '.' + v.id] || '';
+    if (v.kind === 's') {
+      if (v.sample === 'date') { out.kind = 'date'; out.value = { y: 1990, m: 12, d: 31 }; }
+      else if (v.sample === 'sep') { out.kind = 'text'; out.text = s.sepEU ? '1.000,' : '1,000.'; }
+      else { out.kind = 'none'; }
+      return out;
+    }
+    out.eq = true;
+    let val;
+    try { val = v.get(); } catch (e) { if (e instanceof CalcError) { return { label: '', eq: false, flag: '', kind: 'text', text: 'Error ' + e.code, ind }; } throw e; }
+    if (v.kind === 'd' || v.kind === 'dc') { out.kind = 'date'; out.value = val; out.dow = v.dow ? DOW[new Date(dayNum(val) * 864e5).getUTCDay()] : null; return out; }
+    out.value = val; if (v.int) out.int = true;
+    return out;
+  }
+}
+
+/* ---------- Formatage de l'affichage (10 chiffres) ---------- */
+function fmtNum(x, s, forceInt) {
+  const sep = s.sepEU ? ['.', ','] : [',', '.'];
+  if (x === 0) x = 0;
+  const neg = x < 0, a = Math.abs(x);
+  const group = i => i.replace(/\B(?=(\d{3})+(?!\d))/g, sep[0]);
+  const fixed = (d) => {
+    let str = a.toFixed(d);
+    let [i, f] = str.split('.');
+    if (i.length > 10) return null;
+    if (i.length + (f ? f.length : 0) > 10) { str = a.toFixed(Math.max(0, 10 - i.length)); [i, f] = str.split('.'); if (i.length > 10) return null; }
+    return { m: (neg && +str !== 0 ? '-' : '') + group(i) + (f !== undefined ? sep[1] + f : (s.dec === 9 && !forceInt ? sep[1] : '')), e: '' };
+  };
+  if (forceInt) return fixed(0);
+  if (a !== 0 && (a >= 9999999999.5 || a < 1e-9 || (s.dec === 9 && a < 1e-9))) return sci();
+  if (s.dec === 9) {
+    const ip = Math.floor(a).toFixed(0);
+    let [i, f = ''] = a.toFixed(Math.max(0, 10 - ip.length)).split('.');
+    if (i.length > 10) return sci();
+    f = f.replace(/0+$/, '');
+    if (i === '0' && f === '' && a !== 0) return sci();
+    return { m: (neg ? '-' : '') + group(i) + sep[1] + f, e: '' };
+  }
+  const r = fixed(s.dec); if (r) return r;
+  return sci();
+  function sci() {
+    let e = Math.floor(Math.log10(a)), m = a / Math.pow(10, e);
+    let digits = s.dec === 9 ? 6 : Math.min(s.dec, 6);
+    let ms = m.toFixed(digits);
+    if (+ms >= 10) { e++; ms = (a / Math.pow(10, e)).toFixed(digits); }
+    if (s.dec === 9) ms = ms.replace(/0+$/, '').replace(/\.$/, '');
+    ms = ms.replace('.', sep[1]);
+    if (s.dec === 9 && !ms.includes(sep[1])) ms += sep[1];
+    return { m: (neg ? '-' : '') + ms, e: String(e) };
+  }
+}
+function fmtEntry(str, s) {
+  const sep = s.sepEU ? ['.', ','] : [',', '.'];
+  const neg = str[0] === '-'; let t = neg ? str.slice(1) : str;
+  let [i, f] = t.split('.');
+  i = i.replace(/\B(?=(\d{3})+(?!\d))/g, sep[0]);
+  return (neg ? '-' : '') + i + (f !== undefined ? sep[1] + f : '');
+}
+function fmtDate(d, s) {
+  const dd = String(d.d).padStart(2, '0'), mm = String(d.m).padStart(2, '0');
+  return s.dateEU ? `${dd}-${mm}-${d.y}` : `${d.m}-${dd}-${d.y}`;
+}
+
+
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const KEY = 'bapro.calc.v1';
+let calc;
+try { const raw = localStorage.getItem(KEY); calc = new Calc(raw ? JSON.parse(raw) : null); }
+catch (e) { calc = new Calc(); }
+
+/* ---- clavier ---- */
+const K = [
+  ['cpt','CPT','QUIT'],['enter','ENTER','SET'],['up','↑','DEL'],['down','↓','INS'],['menu','≡',''],
+  ['2nd','2ND','','sd'],['cf','CF',''],['npv','NPV',''],['irr','IRR',''],['bksp','⟶',''],
+  ['n','N','xP/Y','lt'],['iy','I/Y','P/Y','lt'],['pv','PV','AMORT','lt'],['pmt','PMT','BGN','lt'],['fv','FV','CLR TVM','lt'],
+  ['pct','%','K'],['sqrt','√<i>x</i>',''],['sq','<i>x</i><sup>2</sup>',''],['inv1x','1/<i>x</i>',''],['div','÷','RAND'],
+  ['inv','INV','HYP'],['lp','(','SIN'],['rp',')','COS'],['yx','<i>y</i><sup><i>x</i></sup>','TAN'],['mul','×','<i>x</i>!'],
+  ['ln','LN','e<sup>x</sup>'],['d7','7','DATA','lt'],['d8','8','STAT','lt'],['d9','9','BOND','lt'],['sub','−','nPr'],
+  ['sto','STO','ROUND'],['d4','4','DEPR','lt'],['d5','5','Δ%','lt'],['d6','6','BRKEVN','lt'],['add','+','nCr'],
+  ['rcl','RCL',''],['d1','1','DATE','lt'],['d2','2','ICONV','lt'],['d3','3','PROFIT','lt'],['eq','=','ANS','','eq'],
+  ['cec','CE|C','CLR WORK'],['d0','0','MEM','lt'],['dot','.','FORMAT','lt'],['neg','+/−','RESET','lt']
+];
+const NAMES = { cpt:'CPT', enter:'ENTER', up:'flèche haut', down:'flèche bas', menu:'Menu', '2nd':'2ND', bksp:'effacer', sqrt:'racine', sq:'carré', inv1x:'inverse', yx:'puissance', neg:'changer de signe', cec:'CE/C', dot:'virgule' };
+$('pad').innerHTML = K.map(([id, t, s, cls = '', extra = '']) =>
+  `<div class="c ${extra} ${s.length > 7 ? 'wide' : ''}"><div class="l"><span>${s}</span></div><div class="k ${cls} ${t.length > 4 && !t.includes('<') ? 'sm' : ''}" data-k="${id}" role="button" tabindex="-1" aria-label="${NAMES[id] || t.replace(/<[^>]+>/g,'')}"><span>${t}</span></div></div>`).join('');
+
+/* ---- dimensionnement ---- */
+function size() {
+  const app = $('app'), h = app.clientHeight - parseFloat(getComputedStyle(app).paddingTop) - parseFloat(getComputedStyle(app).paddingBottom), w = app.clientWidth;
+  const rh = h / (9 + 1.62 + .12 + .25);
+  document.documentElement.style.setProperty('--rh', rh + 'px');
+  document.documentElement.style.setProperty('--fs', Math.min(w * .046, rh * .3) + 'px');
+  render();
+}
+addEventListener('resize', size);
+
+/* ---- affichage ---- */
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const seg = t => esc(t).replace(/,/g, '<span class="cm">,</span>');
+const indEls = [...document.querySelectorAll('#ind span')];
+let lastPlain = '0';
+function render() {
+  const v = calc.view(), s = calc.s, val = $('val');
+  indEls.forEach(el => el.classList.toggle('on', !!v.ind[el.dataset.k]));
+  $('flag').textContent = v.flag || '';
+  $('ltxt').textContent = (v.label || '') + (v.eq ? '=' : '');
+  let html = '';
+  if (v.kind === 'text') { html = /^[0-9.,-]+$|^Error/.test(v.text) ? seg(v.text) : `<span class="t">${esc(v.text)}</span>`; lastPlain = ''; }
+  else if (v.kind === 'none') { html = ''; lastPlain = ''; }
+  else if (v.kind === 'date') { html = (v.dow ? `<span class="dow">${v.dow}</span>` : '') + seg(fmtDate(v.value, s)); lastPlain = fmtDate(v.value, s); }
+  else if (v.entry !== null && v.entry !== undefined) { html = seg(fmtEntry(v.entry, s)); lastPlain = v.entry; }
+  else { const f = fmtNum(v.value, s, v.int); html = seg(f.m) + (f.e ? `<span class="ex">${seg(f.e)}</span>` : ''); lastPlain = String(v.value); }
+  val.innerHTML = html;
+  val.style.fontSize = '';
+  const avail = $('row').clientWidth - $('lab').offsetWidth - 8;
+  if (val.scrollWidth > avail && avail > 0) val.style.fontSize = (parseFloat(getComputedStyle(val).fontSize) * avail / val.scrollWidth) + 'px';
+}
+
+/* ---- sauvegarde ---- */
+let saveT;
+function saveNow() { clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(calc.serialize())); } catch (e) {} }
+function save() { clearTimeout(saveT); saveT = setTimeout(saveNow, 150); }
+addEventListener('pagehide', saveNow);
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
+
+function press(k) {
+  if (k === 'menu') return openMenu();
+  calc.press(k); render(); save();
+}
+
+/* ---- tactile : appui immédiat + répétition sur ↑ ↓ ⟶ ---- */
+const REPEAT = new Set(['up', 'down', 'bksp']);
+let rpt = null, active = null;
+function stop() { clearTimeout(rpt); clearInterval(rpt); rpt = null; if (active) active.classList.remove('dn'); active = null; }
+$('pad').addEventListener('pointerdown', e => {
+  const el = e.target.closest('.k'); if (!el) return;
+  e.preventDefault(); stop();
+  active = el; el.classList.add('dn');
+  const k = el.dataset.k; press(k);
+  if (REPEAT.has(k)) rpt = setTimeout(() => { rpt = setInterval(() => press(k), 90); }, 420);
+});
+['pointerup', 'pointercancel', 'pointerleave'].forEach(t => $('pad').addEventListener(t, stop));
+addEventListener('blur', stop);
+
+/* ---- clavier physique ---- */
+const KB = { '0':'d0','1':'d1','2':'d2','3':'d3','4':'d4','5':'d5','6':'d6','7':'d7','8':'d8','9':'d9','.':'dot',',':'dot','+':'add','-':'sub','*':'mul','x':'mul','/':'div','=':'eq','Enter':'eq','(':'lp',')':'rp','%':'pct','Backspace':'bksp','Escape':'cec','Delete':'cec','ArrowUp':'up','ArrowDown':'down','^':'yx' };
+addEventListener('keydown', e => {
+  if (!$('sheet').hidden) { if (e.key === 'Escape') closeMenu(); return; }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = KB[e.key]; if (!k) return;
+  e.preventDefault(); press(k);
+  const el = document.querySelector(`.k[data-k="${k}"]`); if (el) { el.classList.add('dn'); setTimeout(() => el.classList.remove('dn'), 90); }
+});
+
+/* ---- menu ---- */
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 1600); }
+function openMenu() { $('sheet').hidden = false; }
+function closeMenu() { $('sheet').hidden = true; $('aReset').textContent = 'Tout réinitialiser'; $('aReset').dataset.c = ''; }
+$('close').addEventListener('click', closeMenu);
+$('sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeMenu(); });
+$('aCopy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(lastPlain); toast('Copié : ' + lastPlain); } catch (e) { toast('Copie refusée par le navigateur'); }
+});
+$('aPaste').addEventListener('click', async () => {
+  try {
+    const t = (await navigator.clipboard.readText()).trim().replace(/\s/g, '');
+    const norm = calc.s.sepEU ? t.replace(/\./g, '').replace(',', '.') : t.replace(/,/g, '');
+    const x = parseFloat(norm);
+    if (!isFinite(x)) return toast('Pas de nombre à coller');
+    calc.entry = String(x).slice(0, 12); calc.tvmLab = null; render(); closeMenu();
+  } catch (e) { toast('Collage refusé par le navigateur'); }
+});
+$('aHome').addEventListener('click', () => { $('homeHelp').hidden = !$('homeHelp').hidden; });
+$('aReset').addEventListener('click', () => {
+  const b = $('aReset');
+  if (!b.dataset.c) { b.dataset.c = '1'; b.textContent = 'Confirmer ?'; return; }
+  calc.press('2nd'); calc.press('neg'); calc.press('enter'); render(); save(); closeMenu(); toast('Calculatrice réinitialisée');
+});
+
+/* ---- démarrage ---- */
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+size();
+try { if ('serviceWorker' in navigator && window.top === window.self && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+}
+</script>
+</body>
+</html>
